@@ -42,8 +42,15 @@
       width: 100%;
     }
 
+    /* Columna izquierda superior: título + cuadrado de color */
+    .columna-principal-arriba {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
     .titulo-centro {
-      padding: 18px 12px;
+      padding: 12px;
       text-align: center;
     }
 
@@ -165,7 +172,7 @@
       font-size: 0.95rem;
     }
 
-    /* Cuando la pantalla se achica, cada bloque ocupa las 12 grillas y pasa abajo en orden */
+    /* Cuando se achica la pantalla, pasa abajo */
     @media (max-width: 768px) {
       .col-8,
       .col-6,
@@ -184,8 +191,8 @@
 
   <main class="contenedor-12">
 
-    <!-- Parte de arriba: Título (8 grillas) al lado de Integrantes (4 grillas) = 12 grillas -->
-    <div class="col-8">
+    <!-- Parte superior izquierda (8 grillas): título centrado y cuadrado de imagen -->
+    <section class="col-8 columna-principal-arriba">
       <wired-card elevation="2">
         <div class="titulo-centro">
           <h1>
@@ -193,8 +200,13 @@
           </h1>
         </div>
       </wired-card>
-    </div>
 
+      <wired-card elevation="3">
+        <div class="caja-imagen-principal"></div>
+      </wired-card>
+    </section>
+
+    <!-- Parte superior derecha (4 grillas): Integrantes al lado del título y cuadrado -->
     <aside class="col-4">
       <wired-card elevation="2">
         <div class="bloque-integrantes">
@@ -221,14 +233,7 @@
       </wired-card>
     </aside>
 
-    <!-- Espacio de imagen (cuadro de color para cambiar luego por foto) -->
-    <div class="col-12">
-      <wired-card elevation="3">
-        <div class="caja-imagen-principal"></div>
-      </wired-card>
-    </div>
-
-    <!-- Texto explicativo  (cambiarlo xdd) debajo -->
+    <!-- Texto explicativo debajo -->
     <div class="col-12">
       <p class="texto-general">
         Aquí va el texto explicativo debajo de la tarjeta para describir la escena, la mecánica o el contexto del juego.
@@ -241,7 +246,7 @@
     </div>
 
     <!-- Dos tarjetitas rectangulares una abajo de otra -->
-    <section class="col-12 pila-tarjetas">
+    <section class="col-6 pila-tarjetas">
       <wired-card elevation="2">
         <div class="tarjeta-horizontal">
           <div class="cuadro-foto-mini" aria-hidden="true"></div>
