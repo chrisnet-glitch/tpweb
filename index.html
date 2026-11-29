@@ -96,10 +96,20 @@
       height: 220px;
       flex-shrink: 0;
       background-color: #3b2f4a;
+      overflow: hidden;
     }
 
     .cuadro-foto-secundario {
       background-color: #5c476e;
+    }
+
+    /* Estilo para las imágenes dentro de las tarjetas */
+    .cuadro-foto-mini img,
+    .cuadro-foto-integrante img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .texto-tarjeta-mini h4 {
@@ -177,12 +187,17 @@
       gap: 12px;
     }
 
-    /* Cuadrado para la foto de cada integrante */
+    /* Cuadrado para la foto de cada integrante (color actualizado) */
     .cuadro-foto-integrante {
       width: 80px;
       height: 80px;
       flex-shrink: 0;
-      background-color: #3b2f4a;
+      background-color: #2d5a4c; /* Nuevo color integrante 1 */
+      overflow: hidden;
+    }
+
+    .cuadro-foto-integrante.integrante-2 {
+      background-color: #8c4a32; /* Nuevo color integrante 2 */
     }
 
     footer {
@@ -241,7 +256,10 @@
               <details class="ficha-integrante">
                 <summary>Nombre Integrante 1</summary>
                 <div class="detalle-contenido">
-                  <div class="cuadro-foto-integrante" aria-hidden="true"></div>
+                  <div class="cuadro-foto-integrante">
+                    <!-- Cambia el src por la ruta de tu imagen -->
+                    <img src="ruta-integrante-1.jpg" alt="Foto Integrante 1">
+                  </div>
                   <div>
                     Aquí puedes poner la información o rol de este integrante.
                   </div>
@@ -252,7 +270,10 @@
               <details class="ficha-integrante">
                 <summary>Nombre Integrante 2</summary>
                 <div class="detalle-contenido">
-                  <div class="cuadro-foto-integrante cuadro-foto-secundario" aria-hidden="true"></div>
+                  <div class="cuadro-foto-integrante integrante-2">
+                    <!-- Cambia el src por la ruta de tu imagen -->
+                    <img src="ruta-integrante-2.jpg" alt="Foto Integrante 2">
+                  </div>
                   <div>
                     Aquí puedes poner la información o rol del segundo integrante.
                   </div>
@@ -283,7 +304,10 @@
     <section class="col-12 pila-tarjetas">
       <wired-card elevation="2">
         <div class="tarjeta-horizontal">
-          <div class="cuadro-foto-mini" aria-hidden="true"></div>
+          <div class="cuadro-foto-mini">
+            <!-- Cambia el src por la ruta de tu imagen -->
+            <img src="ruta-aventura-visual.jpg" alt="Imagen Aventura visual">
+          </div>
           <div class="texto-tarjeta-mini">
             <h4>Aventura visual</h4>
             <p>La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
@@ -297,7 +321,10 @@
 
       <wired-card elevation="2">
         <div class="tarjeta-horizontal">
-          <div class="cuadro-foto-mini cuadro-foto-secundario" aria-hidden="true"></div>
+          <div class="cuadro-foto-mini cuadro-foto-secundario">
+            <!-- Cambia el src por la ruta de tu imagen -->
+            <img src="ruta-videojuego.jpg" alt="Imagen Videojuego">
+          </div>
           <div class="texto-tarjeta-mini">
             <h4>Videojuego</h4>
             <p>La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
