@@ -15,7 +15,7 @@
 
   <main class="contenedor-12">
 
-    <!-- Parte superior izquierda título centrado y cuadrado de imagen -->
+    <!-- Parte superior izquierda (8 grillas): título centrado y cuadrado de imagen -->
     <section class="col-8 columna-principal-arriba">
       <wired-card elevation="2">
         <div class="titulo-centro">
@@ -26,11 +26,13 @@
       </wired-card>
 
       <wired-card elevation="3">
-        <div class="caja-imagen-principal" role="img" aria-label="Portada"></div>
+        <div class="caja-imagen-principal">
+          <img src="Img/Portada.png" alt="Portada" class="img-cover">
+        </div>
       </wired-card>
     </section>
 
-    <!-- Parte superior derecha integrantes al lado del título y cuadrado -->
+    <!-- Parte superior derecha (4 grillas): Integrantes al lado del título y cuadrado -->
     <aside class="col-4">
       <wired-card elevation="2">
         <div class="bloque-integrantes">
@@ -40,7 +42,9 @@
               <details class="ficha-integrante">
                 <summary>Nombre Integrante 1</summary>
                 <div class="detalle-contenido">
-                  <div class="cuadro-foto-integrante" role="img" aria-label="Foto de Chris Caro"></div>
+                  <div class="cuadro-foto-integrante">
+                    <img src="Img/chris.png" alt="Foto de Chris Caro" class="img-cover">
+                  </div>
                   <div>
                     <h3>Chris Caro</h3>
                     <h4>Legajo: 125543</h4>
@@ -52,7 +56,9 @@
               <details class="ficha-integrante">
                 <summary>Nombre Integrante 2</summary>
                 <div class="detalle-contenido">
-                  <div class="cuadro-foto-integrante cuadro-foto-integrante-2" role="img" aria-label="Foto de Ciro Minardi"></div>
+                  <div class="cuadro-foto-integrante cuadro-foto-integrante-2">
+                    <img src="Img/Ciro.png" alt="Foto de Ciro Minardi" class="img-cover">
+                  </div>
                   <div>
                     <h3>Ciro Minardi</h3>
                     <h4>Legajo: ponlo</h4>
@@ -65,7 +71,7 @@
       </wired-card>
     </aside>
 
-    <!-- Texto explicativo debajo de la portada -->
+    <!-- Texto explicativo debajo -->
     <div class="col-12">
       <h2>"Casa Tomada"</h2>
       <p class="texto-general">
@@ -79,11 +85,13 @@
       <wired-divider></wired-divider>
     </div>
 
-    <!-- Dos tarjetitas -->
+    <!-- Dos tarjetitas rectangulares en 12 grillas, separadas por línea divisoria -->
     <section class="col-12 pila-tarjetas">
       <wired-card elevation="2">
         <div class="tarjeta-horizontal">
-          <div class="cuadro-foto-mini cuadro-foto-aventura" role="img" aria-label="Aventura visual"></div>
+          <div class="cuadro-foto-mini">
+            <img src="Img/aventura.png" alt="Aventura visual">
+          </div>
           <div class="texto-tarjeta-mini">
             <h4>Aventura visual</h4>
             <p>Nuestro primer acercamiento al desarrollo de la novela visual empezó primero por planear el como se podría adaptar la historia en el formato elegido, buscando mantener los sucesos del libro original a la vez que nos preguntábamos como insertar nuevas ideas que mantuvieran el espíritu del cuento. Una vez terminada esta fase de planeación, el diagrama de flujo y que hubiéramos explayado el esqueleto de la historia, pasamos al entorno de Processing, en donde con ayuda de varios arreglos, condicionales y herramientas similares, creamos un sistema de elección de botones los cuales avanzaban con la narrativa. Implementamos también imágenes para ambientar cada parte del relato, junto con un sonido de fondo, para ambientar la novela visual y darle ese toque de incomodidad y terror.</p>
@@ -95,7 +103,9 @@
 
       <wired-card elevation="2">
         <div class="tarjeta-horizontal">
-          <div class="cuadro-foto-mini cuadro-foto-videojuego" role="img" aria-label="Videojuego"></div>
+          <div class="cuadro-foto-mini cuadro-foto-secundario">
+            <img src="Img/videojuego.png" alt="Videojuego">
+          </div>
           <div class="texto-tarjeta-mini">
             <h4>Videojuego "Encuentra La Anomalia"</h4>
             <p>Una vez terminada "Casa Tomada: La Novela Visual", nos encontramos cara a cara con una nueva propuesta: En base a la historia del cuento, desarrollar un videojuego que tome ciertos elementos del mismo y que mantenga la misma estética que tenia la novela visual, es decir, mismo apartado artistico y visual pero con el agregado de nuevas formas de interactuar con el entorno y la posibilidad de ganar o perder. Con esto en mente, mi compañero y yo nos pusimos manos a la obra, buscando ofrecer algo que utilizara varios elementos de investigacion/exploracion por uno de los pasillos de la casona, inspirados por una parte del relato original. Tras algunas conversaciones, encontramos una idea que, a pesar de ser algo ambiciosa, podia funcionar; seria un juego en donde el protagonista debe analizar las habitaciones y buscar pistas para determinar si habia alguien o algo en la habitacion, de ahi se presentarian las opciones de como actuar.
