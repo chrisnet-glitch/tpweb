@@ -38,7 +38,7 @@ wired-divider {
   display: block;
 }
 
-/* Columna izquierda superior: título + cuadrado de color */
+/* Columna izquierda superior: título + cuadrado de la img de los ojos */
 .columna-principal-arriba {
   display: flex;
   flex-direction: column;
