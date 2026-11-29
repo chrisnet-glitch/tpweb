@@ -28,6 +28,7 @@
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 1.5rem;
+      align-items: start;
     }
 
     .col-12 { grid-column: span 12; }
@@ -42,7 +43,7 @@
     }
 
     .titulo-centro {
-      padding: 12px;
+      padding: 18px 12px;
       text-align: center;
     }
 
@@ -164,6 +165,7 @@
       font-size: 0.95rem;
     }
 
+    /* Cuando la pantalla se achica, cada bloque ocupa las 12 grillas y pasa abajo en orden */
     @media (max-width: 768px) {
       .col-8,
       .col-6,
@@ -182,8 +184,8 @@
 
   <main class="contenedor-12">
 
-    <!-- Título centrado en las 12 columnas -->
-    <div class="col-12">
+    <!-- Parte de arriba: Título (8 grillas) al lado de Integrantes (4 grillas) = 12 grillas -->
+    <div class="col-8">
       <wired-card elevation="2">
         <div class="titulo-centro">
           <h1>
@@ -193,56 +195,7 @@
       </wired-card>
     </div>
 
-    <!-- Espacio de imagen (cuadro de color para cambiar luego por foto) -->
-    <div class="col-12">
-      <wired-card elevation="3">
-        <div class="caja-imagen-principal"></div>
-      </wired-card>
-    </div>
-
-    <!-- Texto explicativo debajo -->
-    <div class="col-12">
-      <p class="texto-general">
-       La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
-Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
-Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.
-      </p>
-    </div>
-
-    <!-- Divisor -->
-    <div class="col-12">
-      <wired-divider></wired-divider>
-    </div>
-
-    <!-- Dos tarjetitas rectangulares una abajo de otra -->
-    <section class="col-6 pila-tarjetas">
-      <wired-card elevation="2">
-        <div class="tarjeta-horizontal">
-          <div class="cuadro-foto-mini" aria-hidden="true"></div>
-          <div class="texto-tarjeta-mini">
-            <h4>Aventura visual</h4>
-            <p>La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
-Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
-Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.</p>
-          </div>
-        </div>
-      </wired-card>
-
-      <wired-card elevation="2">
-        <div class="tarjeta-horizontal">
-          <div class="cuadro-foto-mini cuadro-foto-secundario" aria-hidden="true"></div>
-          <div class="texto-tarjeta-mini">
-            <h4>Videojuego</h4>
-            <p>La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
-Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
-Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.</p>
-          </div>
-        </div>
-      </wired-card>
-    </section>
-
-    <!-- Integrantes en negrita (sin subrayar) y nombres debajo -->
-    <aside class="col-6">
+    <aside class="col-4">
       <wired-card elevation="2">
         <div class="bloque-integrantes">
           <p class="titulo-integrantes"><strong>Integrantes</strong></p>
@@ -267,6 +220,48 @@ Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, traye
         </div>
       </wired-card>
     </aside>
+
+    <!-- Espacio de imagen (cuadro de color para cambiar luego por foto) -->
+    <div class="col-12">
+      <wired-card elevation="3">
+        <div class="caja-imagen-principal"></div>
+      </wired-card>
+    </div>
+
+    <!-- Texto explicativo  (cambiarlo xdd) debajo -->
+    <div class="col-12">
+      <p class="texto-general">
+        Aquí va el texto explicativo debajo de la tarjeta para describir la escena, la mecánica o el contexto del juego.
+      </p>
+    </div>
+
+    <!-- Divisor -->
+    <div class="col-12">
+      <wired-divider></wired-divider>
+    </div>
+
+    <!-- Dos tarjetitas rectangulares una abajo de otra -->
+    <section class="col-12 pila-tarjetas">
+      <wired-card elevation="2">
+        <div class="tarjeta-horizontal">
+          <div class="cuadro-foto-mini" aria-hidden="true"></div>
+          <div class="texto-tarjeta-mini">
+            <h4>Aventura visual</h4>
+            <p>Aquí puedes contar el enfoque narrativo, las escenas, las decisiones o la atmósfera de la aventura visual.</p>
+          </div>
+        </div>
+      </wired-card>
+
+      <wired-card elevation="2">
+        <div class="tarjeta-horizontal">
+          <div class="cuadro-foto-mini cuadro-foto-secundario" aria-hidden="true"></div>
+          <div class="texto-tarjeta-mini">
+            <h4>Videojuego</h4>
+            <p>Aquí puedes explicar las mecánicas, la exploración, el objetivo o cómo se juega en su versión interactiva.</p>
+          </div>
+        </div>
+      </wired-card>
+    </section>
 
   </main>
 
