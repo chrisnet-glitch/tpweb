@@ -4,293 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>"Casa tomada"</title>
- 
+
   <script type="module" src="https://unpkg.com/wired-elements/lib/wired-card.js?module"></script>
   <script type="module" src="https://unpkg.com/wired-elements/lib/wired-link.js?module"></script>
   <script type="module" src="https://unpkg.com/wired-elements/lib/wired-divider.js?module"></script>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #ffffff;
-      color: #111111;
-      padding: 2rem;
-      margin: 0;
-    }
-
-    /* Grilla de 12 columnas */
-    .contenedor-12 {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    .col-12 { grid-column: span 12; }
-    .col-8  { grid-column: span 8; }
-    .col-6  { grid-column: span 6; }
-    .col-4  { grid-column: span 4; }
-
-    wired-card,
-    wired-divider {
-      display: block;
-      width: 100%;
-    }
-
-    /* Columna izquierda superior: título + cuadrado de color */
-    .columna-principal-arriba {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .titulo-centro {
-      padding: 12px;
-      text-align: center;
-    }
-
-    .titulo-centro h1 {
-      margin: 0;
-    }
-
-    .titulo-centro wired-link {
-      text-decoration: none;
-      --wired-link-decoration-color: transparent;
-    }
-
-    /* Espacio de imagen (cuadro  foto) */
-    .caja-imagen-principal {
-      width: 100%;
-      height: 260px;
-   
-    }
-
-    .texto-general {
-      margin: 0;
-      line-height: 1.6;
-    }
-
-    /* Dos tarjetitas rectangulares una abajo de otra */
-    .pila-tarjetas {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .tarjeta-horizontal {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      padding: 14px;
-    }
-
-    /* Cuadrado de las tarjetas inferiores con imagen */
-    .cuadro-foto-mini {
-      width: 220px;
-      height: 220px;
-      flex-shrink: 0;
-      background-color: #3b2f4a;
-      overflow: hidden;
-    }
-
-    .cuadro-foto-mini img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .texto-tarjeta-mini h4 {
-      margin: 0 0 6px 0;
-      font-size: 1.1rem;
-    }
-
-    .texto-tarjeta-mini p {
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    .bloque-integrantes {
-      padding: 14px;
-    }
-
-    .titulo-integrantes {
-      margin: 0 0 10px 0;
-      font-size: 1.15rem;
-      text-decoration: none;
-    }
-
-    .lista-nombres {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-  
-    details.ficha-integrante {
-      border: 1px solid #111111;
-      padding: 8px 12px;
-      background: #ffffff;
-    }
-
-    details.ficha-integrante summary {
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 500;
-    }
-
-    details.ficha-integrante summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.ficha-integrante summary::after {
-      content: "+";
-      font-weight: bold;
-      margin-left: 8px;
-    }
-
-    details.ficha-integrante[open] summary::after {
-      content: "X";
-      background: #111111;
-      color: #ffffff;
-      padding: 1px 6px;
-      font-size: 0.85rem;
-    }
-
-    .detalle-contenido {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed #111111;
-      line-height: 1.5;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    /* Cuadrado para la foto de cada integrante */
-    .cuadro-foto-integrante {
-      width: 80px;
-      height: 80px;
-      flex-shrink: 0;
-     
-    }
-
-    .cuadro-foto-integrante-2 {
-     
-    }
-
-    footer {
-      max-width: 1100px;
-      margin: 2rem auto 0 auto;
-      text-align: center;
-      font-size: 0.95rem;
-    }
-
-    /* Cuando se achica la pantalla, pasa abajo */
-    @media (max-width: 768px) {
-      .col-8,
-      .col-6,
-      .col-4 {
-        grid-column: span 12;
-      }
-
-      .tarjeta-horizontal {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .cuadro-foto-mini {
-        width: 100%;
-        height: 200px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <main class="contenedor-12">
 
     <!-- Parte superior izquierda título centrado y cuadrado de imagen -->
-<section class="col-8 columna-principal-arriba">
-  <wired-card elevation="2">
-    <div class="titulo-centro">
-      <h1>
-        <wired-link href="#inicio" elevation="0">Proyecto Cuento</wired-link>
-      </h1>
-    </div>
-  </wired-card>
+    <section class="col-8 columna-principal-arriba">
+      <wired-card elevation="2">
+        <div class="titulo-centro">
+          <h1>
+            <wired-link href="#inicio" elevation="0">Proyecto Cuento</wired-link>
+          </h1>
+        </div>
+      </wired-card>
 
-  <wired-card elevation="3">
-    <div class="caja-imagen-principal">
-      <img src="Img/portada.png" alt="Portada" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-    </div>
-  </wired-card>
-</section>
+      <wired-card elevation="3">
+        <div class="caja-imagen-principal">
+          <img src="Img/Portada.png" alt="Portada" class="img-cover">
+        </div>
+      </wired-card>
+    </section>
 
     <!-- Parte superior derecha integrantes al lado del título y cuadrado -->
- <aside class="col-4">
-  <wired-card elevation="2">
-    <div class="bloque-integrantes">
-      <p class="titulo-integrantes"><strong>Integrantes</strong></p>
-      <ul class="lista-nombres">
-        <li>
-          <details class="ficha-integrante">
-            <summary>Nombre Integrante 1</summary>
-            <div class="detalle-contenido">
-              <div class="cuadro-foto-integrante">
-                <img src="Img/chris.png" alt="Foto de Integrante 1" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-              </div>
-              <div>
-               <h3> Chris Caro</h3>
-                 <h4>Legajo:125543</h4>
-              </div>
-            </div>
-          </details>
-        </li>
-        <li>
-          <details class="ficha-integrante">
-            <summary>Nombre Integrante 2</summary>
-            <div class="detalle-contenido">
-              <div class="cuadro-foto-integrante cuadro-foto-integrante-2">
-                <img src="Img/Ciro.png" alt="Foto de Integrante 2" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-              </div>
-              <div>
-               <h3> Ciro Minardi</h3>
-                 <h4>Legajo:ponlo</h4>
-              </div>
-            </div>
-          </details>
-        </li>
-      </ul>
-    </div>
-  </wired-card>
-</aside>
+    <aside class="col-4">
+      <wired-card elevation="2">
+        <div class="bloque-integrantes">
+          <p class="titulo-integrantes"><strong>Integrantes</strong></p>
+          <ul class="lista-nombres">
+            <li>
+              <details class="ficha-integrante">
+                <summary>Nombre Integrante 1</summary>
+                <div class="detalle-contenido">
+                  <div class="cuadro-foto-integrante">
+                    <img src="Img/chris.png" alt="Foto de Integrante 1" class="img-cover">
+                  </div>
+                  <div>
+                    <h3>Chris Caro</h3>
+                    <h4>Legajo: 125543</h4>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="ficha-integrante">
+                <summary>Nombre Integrante 2</summary>
+                <div class="detalle-contenido">
+                  <div class="cuadro-foto-integrante cuadro-foto-integrante-2">
+                    <img src="Img/Ciro.png" alt="Foto de Integrante 2" class="img-cover">
+                  </div>
+                  <div>
+                    <h3>Ciro Minardi</h3>
+                    <h4>Legajo: ponlo</h4>
+                  </div>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </wired-card>
+    </aside>
+
     <!-- Texto explicativo debajo de la portada -->
     <div class="col-12">
       <h2>"Casa Tomada"</h2>
       <p class="texto-general">
-       Nuestros juegos fueron hechos basados en un famoso cuento "Casa Tomada", del escritor Argentino Julio Cortázar. Publicado por primera vez en 1946, Casa Tomada narra la historia de dos hermanos, el narrador y su hermana Irene, quienes viven en una antigua casona solos. El narrador cuenta como la normalidad de sus vidas es interrumpida por varios sucesos que ocurren en las habitaciones y pasillos de dicha casona, hasta verse obligados a huir y abandonar su hogar. 
-  La idea detrás de esta elección de dicho cuento fue a través de una temática realizada en clase, en donde nos daban a elegir varios cuentos hechos por escritores Argentinos y, utilizando la historia como base, desarrollar una novela visual y juego. Esta pagina sirve para mostrar el como mi compañero, Chris Caro, y yo, Ciro Minardi, desarrollamos y publicamos nuestros juegos.
+        Nuestros juegos fueron hechos basados en un famoso cuento "Casa Tomada", del escritor Argentino Julio Cortázar. Publicado por primera vez en 1946, Casa Tomada narra la historia de dos hermanos, el narrador y su hermana Irene, quienes viven en una antigua casona solos. El narrador cuenta como la normalidad de sus vidas es interrumpida por varios sucesos que ocurren en las habitaciones y pasillos de dicha casona, hasta verse obligados a huir y abandonar su hogar.
+        La idea detrás de esta elección de dicho cuento fue a través de una temática realizada en clase, en donde nos daban a elegir varios cuentos hechos por escritores Argentinos y, utilizando la historia como base, desarrollar una novela visual y juego. Esta pagina sirve para mostrar el como mi compañero, Chris Caro, y yo, Ciro Minardi, desarrollamos y publicamos nuestros juegos.
+      </p>
+    </div>
 
     <!-- Divisor -->
     <div class="col-12">
       <wired-divider></wired-divider>
     </div>
 
-    <!-- Dos tarjetitas-->
+    <!-- Dos tarjetitas -->
     <section class="col-12 pila-tarjetas">
       <wired-card elevation="2">
         <div class="tarjeta-horizontal">
@@ -312,9 +107,9 @@
             <img src="Img/videojuego.png" alt="Videojuego">
           </div>
           <div class="texto-tarjeta-mini">
-            <h4>Videojuego "Encuentra La Anomalia</h4>
-            <p>Una vez terminada "Casa Tomada: La Novela Visual", nos encontramos cara a cara con una nueva propuesta: En base a la historia del cuento, desarrollar un videojuego que tome ciertos elementos del mismo y que mantenga la misma estética que tenia la novela visual, es decir, mismo apartado artistico y visual pero con el agregado de nuevas formas de interactuar con el entorno y la posibilidad de ganar o perder. Con esto en mente, mi compañero y yo nos pusimos manos a la obra, buscando ofrecer algo que utilizara varios elementos de investigacion/exploracion por uno de los pasillos de la casona, inspirados por una parte del relato original. Tras algunas conversaciones, encontramos una idea que, a pesar de ser algo ambiciosa, podia funcionar; seria un juego en donde el protagonista debe analizar las habitaciones y buscar pistas para determinar si habia alguien o algo en la habitacion, de ahi se presentarian las opciones de como actuar. 
-  Con todo en mente, empezamos la ardua tarea de programar y crear dicho juego, implementando elementos del trabajo anterior como las imagenes/sonido e ambientacion, a la vez que metiamos nuevas cosas con las clases y objetos, por ejemplo, para un sistema de vidas, de interactuar con el entorno, de llamar al policia, etc. A pesar de que no llegamos a meter todos los elementos que imaginamos en un principio, el resultado final nos parece bastante bueno y entretenido.</p>
+            <h4>Videojuego "Encuentra La Anomalia"</h4>
+            <p>Una vez terminada "Casa Tomada: La Novela Visual", nos encontramos cara a cara con una nueva propuesta: En base a la historia del cuento, desarrollar un videojuego que tome ciertos elementos del mismo y que mantenga la misma estética que tenia la novela visual, es decir, mismo apartado artistico y visual pero con el agregado de nuevas formas de interactuar con el entorno y la posibilidad de ganar o perder. Con esto en mente, mi compañero y yo nos pusimos manos a la obra, buscando ofrecer algo que utilizara varios elementos de investigacion/exploracion por uno de los pasillos de la casona, inspirados por una parte del relato original. Tras algunas conversaciones, encontramos una idea que, a pesar de ser algo ambiciosa, podia funcionar; seria un juego en donde el protagonista debe analizar las habitaciones y buscar pistas para determinar si habia alguien o algo en la habitacion, de ahi se presentarian las opciones de como actuar.
+            Con todo en mente, empezamos la ardua tarea de programar y crear dicho juego, implementando elementos del trabajo anterior como las imagenes/sonido e ambientacion, a la vez que metiamos nuevas cosas con las clases y objetos, por ejemplo, para un sistema de vidas, de interactuar con el entorno, de llamar al policia, etc. A pesar de que no llegamos a meter todos los elementos que imaginamos en un principio, el resultado final nos parece bastante bueno y entretenido.</p>
           </div>
         </div>
       </wired-card>
