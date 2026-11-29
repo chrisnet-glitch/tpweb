@@ -84,14 +84,15 @@
 
     .tarjeta-horizontal {
       display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 10px;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 14px;
     }
 
+    /* Cuadrado agrandado de las tarjetas inferiores */
     .cuadro-foto-mini {
-      width: 96px;
-      height: 96px;
+      width: 220px;
+      height: 220px;
       flex-shrink: 0;
       background-color: #3b2f4a;
     }
@@ -130,7 +131,7 @@
       gap: 8px;
     }
 
-    /* Recuadro desplegable en HTML puro (sin JS) */
+    /* Recuadro desplegable en HTML puro */
     details.ficha-integrante {
       border: 1px solid #111111;
       padding: 8px 12px;
@@ -184,6 +185,11 @@
         flex-direction: column;
         align-items: flex-start;
       }
+
+      .cuadro-foto-mini {
+        width: 100%;
+        height: 200px;
+      }
     }
   </style>
 </head>
@@ -235,11 +241,11 @@
 
     <!-- Texto explicativo debajo -->
     <div class="col-12">
-       <h2>"Casa Tomada" </h2>
+      <h2>"Casa Tomada"</h2>
       <p class="texto-general">
-       La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
-Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
-Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.
+        La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
+        Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
+        Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.
       </p>
     </div>
 
@@ -256,8 +262,8 @@ Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, traye
           <div class="texto-tarjeta-mini">
             <h4>Aventura visual</h4>
             <p>La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
-Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
-Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.</p>
+            Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
+            Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.</p>
           </div>
         </div>
       </wired-card>
@@ -270,8 +276,8 @@ Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, traye
           <div class="texto-tarjeta-mini">
             <h4>Videojuego</h4>
             <p>La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
-Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
-Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.</p>
+            Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
+            Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.</p>
           </div>
         </div>
       </wired-card>
