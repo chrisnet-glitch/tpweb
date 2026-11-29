@@ -31,7 +31,14 @@ wired-divider {
   width: 100%;
 }
 
-/* Columna izquierda superior: título + imagen de portada */
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Columna izquierda superior: título + cuadrado de color */
 .columna-principal-arriba {
   display: flex;
   flex-direction: column;
@@ -52,15 +59,12 @@ wired-divider {
   --wired-link-decoration-color: transparent;
 }
 
-/* Portada desde CSS */
+/* Espacio de imagen (cuadro de color para cambiar luego por foto) */
 .caja-imagen-principal {
   width: 100%;
   height: 260px;
   background-color: #3b2f4a;
-  background-image: url("../Img/Portada.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
 }
 
 .texto-general {
@@ -82,24 +86,24 @@ wired-divider {
   padding: 14px;
 }
 
-/* Cuadrado de las tarjetas inferiores desde CSS */
+/* Cuadrado agrandado de las tarjetas inferiores */
 .cuadro-foto-mini {
   width: 220px;
   height: 220px;
   flex-shrink: 0;
   background-color: #3b2f4a;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
   overflow: hidden;
 }
 
-.cuadro-foto-aventura {
-  background-image: url("../Img/aventura.png");
+.cuadro-foto-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.cuadro-foto-videojuego {
-  background-image: url("../Img/videojuego.png");
+.cuadro-foto-secundario {
+  background-color: #5c476e;
 }
 
 .texto-tarjeta-mini h4 {
@@ -112,6 +116,7 @@ wired-divider {
   line-height: 1.5;
 }
 
+/* Bloque Integrantes */
 .bloque-integrantes {
   padding: 14px;
 }
@@ -131,6 +136,7 @@ wired-divider {
   gap: 8px;
 }
 
+/* Recuadro desplegable en HTML puro */
 details.ficha-integrante {
   border: 1px solid #111111;
   padding: 8px 12px;
@@ -175,21 +181,17 @@ details.ficha-integrante[open] summary::after {
   gap: 12px;
 }
 
-/* Cuadrado para la foto de cada integrante desde CSS */
+/* Cuadrado para la foto de cada integrante */
 .cuadro-foto-integrante {
   width: 80px;
   height: 80px;
   flex-shrink: 0;
   background-color: #2c6e6a;
-  background-image: url("../Img/chris.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
 }
 
 .cuadro-foto-integrante-2 {
   background-color: #b85d43;
-  background-image: url("../Img/Ciro.png");
 }
 
 footer {
@@ -211,12 +213,6 @@ footer {
     flex-direction: column;
     align-items: flex-start;
   }
-
-  .cuadro-foto-mini {
-    width: 100%;
-    height: 200px;
-  }
-}
 
   .cuadro-foto-mini {
     width: 100%;
