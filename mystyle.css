@@ -110,6 +110,10 @@ wired-divider {
   line-height: 1.5;
 }
 
+.boton-tarjeta {
+  margin-top: 12px;
+}
+
 .bloque-integrantes {
   padding: 14px;
 }
