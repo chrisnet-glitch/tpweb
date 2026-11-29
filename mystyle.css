@@ -31,7 +31,7 @@ wired-divider {
   width: 100%;
 }
 
-.img-cover {
+.img-relleno {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -59,12 +59,10 @@ wired-divider {
   --wired-link-decoration-color: transparent;
 }
 
-/* Espacio de imagen (cuadro de color para cambiar luego por foto) */
+/* Espacio de imagen (cuadro foto) */
 .caja-imagen-principal {
   width: 100%;
   height: 260px;
-  background-color: #3b2f4a;
-  overflow: hidden;
 }
 
 .texto-general {
@@ -86,7 +84,7 @@ wired-divider {
   padding: 14px;
 }
 
-/* Cuadrado agrandado de las tarjetas inferiores */
+/* Cuadrado de las tarjetas inferiores con imagen */
 .cuadro-foto-mini {
   width: 220px;
   height: 220px;
@@ -102,10 +100,6 @@ wired-divider {
   display: block;
 }
 
-.cuadro-foto-secundario {
-  background-color: #5c476e;
-}
-
 .texto-tarjeta-mini h4 {
   margin: 0 0 6px 0;
   font-size: 1.1rem;
@@ -116,7 +110,6 @@ wired-divider {
   line-height: 1.5;
 }
 
-/* Bloque Integrantes */
 .bloque-integrantes {
   padding: 14px;
 }
@@ -136,7 +129,6 @@ wired-divider {
   gap: 8px;
 }
 
-/* Recuadro desplegable en HTML puro */
 details.ficha-integrante {
   border: 1px solid #111111;
   padding: 8px 12px;
@@ -186,12 +178,9 @@ details.ficha-integrante[open] summary::after {
   width: 80px;
   height: 80px;
   flex-shrink: 0;
-  background-color: #2c6e6a;
-  overflow: hidden;
 }
 
 .cuadro-foto-integrante-2 {
-  background-color: #b85d43;
 }
 
 footer {
