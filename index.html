@@ -167,9 +167,27 @@
 
     .detalle-contenido {
       margin-top: 10px;
-      padding-top: 8px;
+      padding-top: 10px;
       border-top: 1px dashed #111111;
       line-height: 1.5;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Cuadrado para la foto de cada integrante */
+    .cuadro-foto-integrante {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+      background-color: #3b2f4a;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 2rem auto 0 auto;
+      text-align: center;
       font-size: 0.95rem;
     }
 
@@ -222,7 +240,10 @@
               <details class="ficha-integrante">
                 <summary>Nombre Integrante 1</summary>
                 <div class="detalle-contenido">
-                  Aquí puedes poner la información o rol de este integrante.
+                  <div class="cuadro-foto-integrante" aria-hidden="true"></div>
+                  <div>
+                    Aquí puedes poner la información o rol de este integrante.
+                  </div>
                 </div>
               </details>
             </li>
@@ -230,7 +251,10 @@
               <details class="ficha-integrante">
                 <summary>Nombre Integrante 2</summary>
                 <div class="detalle-contenido">
-                  Aquí puedes poner la información o rol del segundo integrante.
+                  <div class="cuadro-foto-integrante cuadro-foto-secundario" aria-hidden="true"></div>
+                  <div>
+                    Aquí puedes poner la información o rol del segundo integrante.
+                  </div>
                 </div>
               </details>
             </li>
@@ -268,22 +292,8 @@
         </div>
       </wired-card>
 
-      <wired-divider></wired-divider>
+       <wired-divider></wired-divider>
 
       <wired-card elevation="2">
         <div class="tarjeta-horizontal">
-          <div class="cuadro-foto-mini cuadro-foto-secundario" aria-hidden="true"></div>
-          <div class="texto-tarjeta-mini">
-            <h4>Videojuego</h4>
-            <p>La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
-            Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
-            Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.</p>
-          </div>
-        </div>
-      </wired-card>
-    </section>
-
-  </main>
-
-</body>
-</html>
+          <div class="cuadro-foto-mini cuadro-foto-secundario" aria-hidden
