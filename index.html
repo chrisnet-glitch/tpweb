@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>"Casa tomada"</title>
+  <script type="module" src="https://unpkg.com/wired-elements/lib/wired-card.js?module"></script>
+  <script type="module" src="https://unpkg.com/wired-elements/lib/wired-link.js?module"></script>
+  <script type="module" src="https://unpkg.com/wired-elements/lib/wired-divider.js?module"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #111111;
+      padding: 2rem;
+      margin: 0;
+    }
+
+    /* Grilla de 12 columnas */
+    .contenedor-12 {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-8  { grid-column: span 8; }
+    .col-6  { grid-column: span 6; }
+    .col-4  { grid-column: span 4; }
+
+    wired-card,
+    wired-divider {
+      display: block;
+      width: 100%;
+    }
+
+    /* Columna izquierda superior: título + cuadrado de color */
+    .columna-principal-arriba {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .titulo-centro {
+      padding: 12px;
+      text-align: center;
+    }
+
+    .titulo-centro h1 {
+      margin: 0;
+    }
+
+    .titulo-centro wired-link {
+      text-decoration: none;
+      --wired-link-decoration-color: transparent;
+    }
+
+    /* Espacio de imagen (cuadro de color para cambiar luego por foto) */
+    .caja-imagen-principal {
+      width: 100%;
+      height: 260px;
+      background-color: #3b2f4a;
+    }
+
+    .texto-general {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Dos tarjetitas rectangulares una abajo de otra */
+    .pila-tarjetas {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .tarjeta-horizontal {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px;
+    }
+
+    .cuadro-foto-mini {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      background-color: #3b2f4a;
+    }
+
+    .cuadro-foto-secundario {
+      background-color: #5c476e;
+    }
+
+    .texto-tarjeta-mini h4 {
+      margin: 0 0 6px 0;
+      font-size: 1.1rem;
+    }
+
+    .texto-tarjeta-mini p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Bloque Integrantes */
+    .bloque-integrantes {
+      padding: 14px;
+    }
+
+    .titulo-integrantes {
+      margin: 0 0 10px 0;
+      font-size: 1.15rem;
+      text-decoration: none;
+    }
+
+    .lista-nombres {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Recuadro desplegable en HTML puro (sin JS) */
+    details.ficha-integrante {
+      border: 1px solid #111111;
+      padding: 8px 12px;
+      background: #ffffff;
+    }
+
+    details.ficha-integrante summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    details.ficha-integrante summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.ficha-integrante summary::after {
+      content: "+";
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    details.ficha-integrante[open] summary::after {
+      content: "X";
+      background: #111111;
+      color: #ffffff;
+      padding: 1px 6px;
+      font-size: 0.85rem;
+    }
+
+    .detalle-contenido {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #111111;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    /* Cuando se achica la pantalla, pasa abajo */
+    @media (max-width: 768px) {
+      .col-8,
+      .col-6,
+      .col-4 {
+        grid-column: span 12;
+      }
+
+      .tarjeta-horizontal {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="contenedor-12">
+
+    <!-- Parte superior izquierda (8 grillas): título centrado y cuadrado de imagen -->
+    <section class="col-8 columna-principal-arriba">
+      <wired-card elevation="2">
+        <div class="titulo-centro">
+          <h1>
+            <wired-link href="#inicio" elevation="0">Proyecto Cuento</wired-link>
+          </h1>
+        </div>
+      </wired-card>
+
+      <wired-card elevation="3">
+        <div class="caja-imagen-principal"></div>
+      </wired-card>
+    </section>
+
+    <!-- Parte superior derecha (4 grillas): Integrantes al lado del título y cuadrado -->
+    <aside class="col-4">
+      <wired-card elevation="2">
+        <div class="bloque-integrantes">
+          <p class="titulo-integrantes"><strong>Integrantes</strong></p>
+          <ul class="lista-nombres">
+            <li>
+              <details class="ficha-integrante">
+                <summary>Nombre Integrante 1</summary>
+                <div class="detalle-contenido">
+                  Aquí puedes poner la información o rol de este integrante.
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="ficha-integrante">
+                <summary>Nombre Integrante 2</summary>
+                <div class="detalle-contenido">
+                  Aquí puedes poner la información o rol del segundo integrante.
+                </div>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </wired-card>
+    </aside>
+
+    <!-- Texto explicativo debajo -->
+    <div class="col-12">
+       <h2>"Casa Tomada" </h2>
+      <p class="texto-general">
+       La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
+Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
+Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.
+      </p>
+    </div>
+
+    <!-- Divisor -->
+    <div class="col-12">
+      <wired-divider></wired-divider>
+    </div>
+
+    <!-- Dos tarjetitas rectangulares en 12 grillas, separadas por línea divisoria -->
+    <section class="col-12 pila-tarjetas">
+      <wired-card elevation="2">
+        <div class="tarjeta-horizontal">
+          <div class="cuadro-foto-mini" aria-hidden="true"></div>
+          <div class="texto-tarjeta-mini">
+            <h4>Aventura visual</h4>
+            <p>La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
+Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
+Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.</p>
+          </div>
+        </div>
+      </wired-card>
+
+      <wired-divider></wired-divider>
+
+      <wired-card elevation="2">
+        <div class="tarjeta-horizontal">
+          <div class="cuadro-foto-mini cuadro-foto-secundario" aria-hidden="true"></div>
+          <div class="texto-tarjeta-mini">
+            <h4>Videojuego</h4>
+            <p>La ciudad dormía bajo un manto de neblina espesa que parecía borrar los contornos de los edificios más antiguos. A esa hora de la madrugada, el silencio solo se rompía por el goteo constante de una tubería oxidada y el eco lejano de unos pasos apresurados sobre el adoquín húmedo. Mateo caminaba con las manos hundidas en los bolsillos de su abrigo, intentando protegerse del frío cortante que se colaba por cada esquina del callejón.
+Llevaba semanas buscando respuestas sobre la extraña carta que había encontrado escondida en el doble fondo de un viejo baúl familiar. El papel amarillento contenía apenas unas coordenadas y una advertencia escrita con tinta casi desvanecida: nadie debía regresar al faro después del anochecer. Sin embargo, la curiosidad siempre había sido su mayor debilidad, y esa noche había decidido ignorar cualquier consejo prudente.
+Al llegar al borde del acantilado, el viento golpeó su rostro con fuerza, trayendo consigo el olor salado del mar agitado. Allí estaba la torre de piedra, imponente y oscura contra el cielo cubierto de nubes. Contra todo pronóstico, una luz tenue parpadeaba en lo alto de la cúpula de cristal, girando lentamente como si aún cumpliera su antiguo deber de guiar a los barcos perdidos hacia un puerto seguro.</p>
+          </div>
+        </div>
+      </wired-card>
+    </section>
+
+  </main>
+
+</body>
+</html>
