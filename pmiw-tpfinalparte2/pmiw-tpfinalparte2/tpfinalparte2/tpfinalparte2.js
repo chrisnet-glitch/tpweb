@@ -67,7 +67,7 @@ function preload() {
   for (let i = 0; i <= 2; i++) {
     imgsVidas[i] = loadImage("data/vida" + i + ".png");
   }
-  imgInstrucciones = loadImage("data/Instrucciones.png");
+  imgInstrucciones = loadImage("data/instrucciones.png");
 
   sonido = loadSound ("data/dread.mp3");
 }
