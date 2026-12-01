@@ -8,34 +8,38 @@ body {
   font-family: "EB Garamond", serif;
   background-color: rgb(13, 14, 13);
   background-image: url('Img/fondowebtest.jpg');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
   color: rgb(201, 200, 177);
   padding: 2rem;
   margin: 0;
   width: 100%;
+  overflow-x: hidden;
 }
 
 main {
   width: 100%;
-  max-width: 1100px; /* Si querés que ocupe el 100% real de la pantalla sin límite, borrá esta línea */
+  max-width: 100%;
   margin: 0 auto;
 }
 
-/* Grilla de 12 columnas */
+/* Grilla de 12 columnas a ancho completo */
 .contenedor-12 {
   width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1.5rem;
   align-items: start;
 }
 
-.col-12 { grid-column: span 12; }
-.col-8  { grid-column: span 8; }
-.col-6  { grid-column: span 6; }
-.col-4  { grid-column: span 4; }
+.col-12,
+.col-8,
+.col-6,
+.col-4 {
+  grid-column: span 12;
+  width: 100%;
+  min-width: 0;
+}
 
 wired-card,
 wired-divider {
@@ -55,12 +59,14 @@ wired-divider {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  width: 100%;
 }
 
 .titulo-centro {
   background-color: rgb(13, 14, 13);
   padding: 10px;
   text-align: center;
+  width: 100%;
 }
 
 .titulo-centro h1 {
@@ -88,6 +94,7 @@ wired-divider {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 100%;
 }
 
 .tarjeta-horizontal {
@@ -96,11 +103,13 @@ wired-divider {
   align-items: flex-start;
   gap: 20px;
   padding: 14px;
+  width: 100%;
 }
 
 /* Cuadrado de las tarjetas inferiores con imagen */
 .cuadro-foto-mini {
   width: 220px;
+  max-width: 100%;
   height: 220px;
   flex-shrink: 0;
   background-color: #3b2f4a;
@@ -112,6 +121,11 @@ wired-divider {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.texto-tarjeta-mini {
+  min-width: 0;
+  flex: 1;
 }
 
 .texto-tarjeta-mini h4 {
@@ -146,6 +160,7 @@ button:hover {
   background-color: rgb(13, 14, 13);
   color: black;
   padding: 14px;
+  width: 100%;
 }
 
 .titulo-integrantes {
@@ -169,6 +184,7 @@ details.ficha-integrante {
   padding: 8px 12px;
   color: rgb(201, 200, 177);
   background: rgb(13, 14, 13);
+  width: 100%;
 }
 
 details.ficha-integrante:hover {
@@ -232,25 +248,20 @@ footer {
   padding: 20px;
   min-height: 100px;
   width: 100%;
-  max-width: 1100px; /* Igual que main para mantener alineación */
+  max-width: 100%;
   margin: 2rem auto 0 auto;
   text-align: center;
   font-size: 0.95rem;
 }
 
-/* Cuando se achica la pantalla, pasa abajo */
+/* Ajuste en pantallas chicas */
 @media (max-width: 768px) {
   body {
     padding: 1rem;
   }
 
-  .col-8,
-  .col-6,
-  .col-4 {
-    grid-column: span 12;
-  }
-
-  .tarjeta-horizontal {
+  .tarjeta-horizontal,
+  .detalle-contenido {
     flex-direction: column;
     align-items: flex-start;
   }
